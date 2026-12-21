@@ -47,6 +47,8 @@
         <!-- Like the Settings app title: centred, in the palette colour. -->
         <item name="android:textColor">@color/mc_accent</item>
         <item name="android:textSize">32sp</item>
+        <!-- Medium weight: a little bolder than the regular headline. -->
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="TextAppearance.MuteCam.Status" parent="TextAppearance.Material3.TitleLarge">

@@ -51,7 +51,7 @@
         <service
             android:name=".MuteTileService"
             android:exported="true"
-            android:icon="@drawable/ic_tile_camera_muted"
+            android:icon="@drawable/ic_tile_mute_camera"
             android:label="@string/tile_label"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             tools:targetApi="24">

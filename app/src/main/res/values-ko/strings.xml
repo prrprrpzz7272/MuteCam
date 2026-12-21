@@ -19,14 +19,14 @@
     <string name="main_permission_badge">권한 확인 필요</string>
     <string name="main_button_description_on">카메라 무음이 켜져 있어요. 두 번 탭하면 꺼져요.</string>
     <string name="main_button_description_off">카메라 무음이 꺼져 있어요. 두 번 탭하면 켜져요.</string>
-    <string name="main_row_tile">제어센터 타일 추가</string>
+    <string name="main_row_tile">빠른설정 타일 추가</string>
     <string name="main_row_battery">배터리 설정</string>
     <string name="main_row_battery_hint">제한 없음 권장</string>
     <string name="main_footer">v%1$s · 정숙 환경 촬영용 · </string>
     <string name="main_footer_about">정보</string>
 
-    <string name="tile_added">제어센터에 추가했어요.</string>
-    <string name="tile_already_added">이미 제어센터에 있어요.</string>
+    <string name="tile_added">빠른설정에 추가했어요.</string>
+    <string name="tile_already_added">이미 빠른설정에 있어요.</string>
     <string name="tile_add_manual">상단바를 두 번 내린 뒤 연필(편집) 버튼을 눌러 \'셔터음 무음\'을 추가하세요.</string>
 
     <string name="about_title">MuteCam 정보</string>

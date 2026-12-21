@@ -60,10 +60,8 @@ class MuteTileService : TileService() {
 
         tile.state = if (muted) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.label = getString(R.string.tile_label)
-        tile.icon = Icon.createWithResource(
-            this,
-            if (muted) R.drawable.ic_tile_camera_muted else R.drawable.ic_tile_camera
-        )
+        // Same bubble-camera icon in both states; the tile colour shows on/off.
+        tile.icon = Icon.createWithResource(this, R.drawable.ic_tile_mute_camera)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             tile.subtitle = getString(
                 if (muted) R.string.tile_subtitle_on else R.string.tile_subtitle_off

@@ -22,7 +22,7 @@
         android:paddingStart="16dp"
         android:paddingEnd="16dp">
 
-        <!-- Expanded header. MainActivity grows it so the title centre sits at ~16 % of the
+        <!-- Expanded header. MainActivity grows it so the title centre sits at ~17.5 % of the
              screen height. -->
         <FrameLayout
             android:id="@+id/main_header"
@@ -186,7 +186,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.MuteCam.Footer"
-                tools:text="v1.2.1-mutecam.17 · 정숙 환경 촬영용 · " />
+                tools:text="v1.2.1-mutecam.18 · 정숙 환경 촬영용 · " />
 
             <TextView
                 android:id="@+id/main_footer_about"

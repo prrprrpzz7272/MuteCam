@@ -101,12 +101,12 @@ class MainActivity : AppCompatActivity() {
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
             v.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = bars.bottom)
-            // Expanded One UI header: the title centre lands at about 16 % of the screen height
-            // (never smaller than the 124dp minimum, never more than 200dp).
+            // Expanded One UI header: the title centre lands at about 17.5 % of the screen height
+            // (never smaller than the 124dp minimum, never more than 216dp).
             val density = resources.displayMetrics.density
             val screen = resources.displayMetrics.heightPixels
-            val wanted = (screen * 0.16f - bars.top) * 2f
-            header.minimumHeight = wanted.coerceIn(124 * density, 200 * density).toInt()
+            val wanted = (screen * 0.175f - bars.top) * 2f
+            header.minimumHeight = wanted.coerceIn(124 * density, 216 * density).toInt()
             insets
         }
     }
@@ -179,7 +179,7 @@ class MainActivity : AppCompatActivity() {
             manager.requestAddTileService(
                 ComponentName(this, MuteTileService::class.java),
                 getString(R.string.tile_label),
-                Icon.createWithResource(this, R.drawable.ic_tile_camera_muted),
+                Icon.createWithResource(this, R.drawable.ic_tile_mute_camera),
                 ContextCompat.getMainExecutor(this),
             ) { result ->
                 val message = when (result) {
