@@ -1,79 +1,53 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- App theme, styled after the COMPASS design system: neutral surfaces, #007AFF accent,
-         flat 16dp cards with a hairline border, pill buttons. Colours switch via values-night. -->
-    <style name="Theme.camsung" parent="Theme.Material3.DayNight">
-        <item name="colorPrimary">@color/compass_primary</item>
+    <!-- Neumorphic theme: one light grey surface everywhere, a muted red accent, no action bar
+         (each screen draws its own minimal header). Always light, also in system dark mode. -->
+    <style name="Theme.camsung" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/neu_accent</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/compass_primary_soft</item>
-        <item name="colorOnPrimaryContainer">@color/compass_primary</item>
-        <item name="colorSecondary">@color/compass_primary</item>
-        <item name="colorOnSecondary">@color/white</item>
-        <item name="colorSecondaryContainer">@color/compass_primary_soft</item>
-        <item name="colorOnSecondaryContainer">@color/compass_primary</item>
-        <item name="colorTertiary">@color/compass_primary</item>
-        <item name="colorAccent">@color/compass_primary</item>
-        <item name="colorError">@color/compass_destructive</item>
+        <item name="colorSecondary">@color/neu_accent</item>
+        <item name="colorAccent">@color/neu_accent</item>
+        <item name="colorError">@color/neu_accent</item>
 
-        <item name="android:colorBackground">@color/compass_page</item>
-        <item name="colorOnBackground">@color/compass_foreground</item>
-        <item name="colorSurface">@color/compass_card</item>
-        <item name="colorOnSurface">@color/compass_foreground</item>
-        <item name="colorSurfaceVariant">@color/compass_track_off</item>
-        <item name="colorOnSurfaceVariant">@color/compass_muted_foreground</item>
-        <item name="colorSurfaceContainerLowest">@color/compass_card</item>
-        <item name="colorSurfaceContainerLow">@color/compass_card</item>
-        <item name="colorSurfaceContainer">@color/compass_card</item>
-        <item name="colorSurfaceContainerHigh">@color/compass_card</item>
-        <item name="colorSurfaceContainerHighest">@color/compass_card</item>
-        <item name="colorOutline">@color/compass_muted_foreground</item>
-        <item name="colorOutlineVariant">@color/compass_border</item>
+        <item name="android:colorBackground">@color/neu_bg</item>
+        <item name="colorOnBackground">@color/neu_text</item>
+        <item name="colorSurface">@color/neu_bg</item>
+        <item name="colorOnSurface">@color/neu_text</item>
+        <item name="colorOnSurfaceVariant">@color/neu_text_muted</item>
+        <item name="colorSurfaceContainerHigh">@color/neu_bg</item>
+        <item name="colorSurfaceContainerHighest">@color/neu_bg</item>
 
-        <item name="android:windowBackground">@color/compass_page</item>
-        <item name="android:statusBarColor">@color/compass_page</item>
-        <item name="android:navigationBarColor">@color/compass_page</item>
-        <item name="android:windowLightStatusBar" tools:targetApi="m">@bool/compass_light_system_bars</item>
-        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">@bool/compass_light_system_bars</item>
-        <item name="actionBarStyle">@style/Widget.Compass.ActionBar</item>
+        <item name="android:windowBackground">@color/neu_bg</item>
+        <item name="android:statusBarColor">@color/neu_bg</item>
+        <item name="android:navigationBarColor">@color/neu_bg</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">@bool/light_system_bars</item>
     </style>
 
-    <style name="Widget.Compass.ActionBar" parent="Widget.Material3.ActionBar.Solid">
-        <item name="background">@color/compass_page</item>
-        <item name="elevation">0dp</item>
-        <item name="titleTextStyle">@style/TextAppearance.Compass.ActionBarTitle</item>
-    </style>
-
-    <style name="TextAppearance.Compass.ActionBarTitle" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textColor">@color/compass_foreground</item>
+    <style name="TextAppearance.Neu.Header" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/neu_text</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="Widget.Compass.Card" parent="Widget.Material3.CardView.Outlined">
-        <item name="cardBackgroundColor">@color/compass_card</item>
-        <item name="cardCornerRadius">16dp</item>
-        <item name="cardElevation">0dp</item>
-        <item name="strokeColor">@color/compass_border</item>
-        <item name="strokeWidth">1dp</item>
-    </style>
-
-    <style name="TextAppearance.Compass.Title" parent="TextAppearance.Material3.HeadlineSmall">
-        <item name="android:textColor">@color/compass_foreground</item>
+    <style name="TextAppearance.Neu.Section" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/neu_text_muted</item>
+        <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TextAppearance.Compass.CardTitle" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:textColor">@color/compass_foreground</item>
-        <item name="android:textSize">17sp</item>
+    <style name="TextAppearance.Neu.ItemTitle" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textColor">@color/neu_text</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
-    <style name="TextAppearance.Compass.Body" parent="TextAppearance.Material3.BodyMedium">
-        <item name="android:textColor">@color/compass_muted_foreground</item>
+    <style name="TextAppearance.Neu.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/neu_text_muted</item>
         <item name="android:textSize">14sp</item>
         <item name="android:lineSpacingExtra">3dp</item>
     </style>
 
-    <style name="TextAppearance.Compass.BodyStrong" parent="TextAppearance.Material3.BodyMedium">
-        <item name="android:textColor">@color/compass_foreground</item>
+    <style name="TextAppearance.Neu.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/neu_text</item>
         <item name="android:textSize">15sp</item>
-        <item name="android:lineSpacingExtra">3dp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

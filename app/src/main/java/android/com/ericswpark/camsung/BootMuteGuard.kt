@@ -9,7 +9,10 @@ import android.provider.Settings
 import androidx.core.content.edit
 
 /**
- * Keeps the boot-time mute ("lock") alive across reboots and OS / security updates.
+ * Keeps the mute alive across reboots and OS / security updates.
+ *
+ * There is no separate "lock" switch any more: whatever the user last chose (mute on or off,
+ * from the app, the tile or a shortcut) is remembered and re-applied at boot. See [rememberChoice].
  *
  * After a Samsung firmware update the CSC finalisation step can rewrite
  * csc_pref_camera_forced_shuttersound_key back to 1 *after* BOOT_COMPLETED, so a single write at
@@ -31,6 +34,23 @@ object BootMuteGuard {
 
     fun isLockEnabled(context: Context): Boolean =
         prefs(context).getInt(KEY_START_AT_BOOT, 0) == 1
+
+    /** Remembers the user's last choice; called by [CameraHelper.setMuted] after a successful write. */
+    fun rememberChoice(context: Context, muted: Boolean) {
+        prefs(context).edit { putInt(KEY_START_AT_BOOT, if (muted) 1 else 0) }
+    }
+
+    /**
+     * Migration for installs from before the lock switch was removed: if the camera is muted
+     * right now but the lock was off, keep it muted after reboots from now on. Never turns the
+     * lock off - after an OS update the system value may have been reset to "sound on" without
+     * the user asking for it.
+     */
+    fun adoptCurrentMuteState(context: Context) {
+        if (CameraHelper.isCameraMuted(context.contentResolver) && !isLockEnabled(context)) {
+            rememberChoice(context, true)
+        }
+    }
 
     fun canWriteSettings(context: Context): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.System.canWrite(context)

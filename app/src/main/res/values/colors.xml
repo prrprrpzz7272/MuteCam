@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Palette based on the COMPASS design system tokens (light). Dark values live in values-night. -->
+<!-- Neumorphic palette. The app is always light: soft shadows only read on a light grey surface. -->
 <resources>
-    <color name="compass_page">#F7F7F7</color>
-    <color name="compass_card">#FFFFFF</color>
-    <color name="compass_foreground">#0A0A0A</color>
-    <color name="compass_muted_foreground">#737373</color>
-    <color name="compass_border">#E5E5E5</color>
-    <color name="compass_primary">#007AFF</color>
-    <color name="compass_primary_soft">#E5F1FF</color>
-    <color name="compass_track_off">#E5E5E5</color>
-    <color name="compass_destructive">#E7000B</color>
-    <color name="compass_destructive_soft">#FDECEC</color>
+    <!-- Surface and its two soft shadows -->
+    <color name="neu_bg">#F0F2F5</color>
+    <color name="neu_shadow_dark">#C5CBD4</color>
+    <color name="neu_shadow_light">#FFFFFF</color>
+    <!-- Ring groove, inactive content, text -->
+    <color name="neu_track">#E2E6EB</color>
+    <color name="neu_off">#8C939D</color>
+    <color name="neu_text">#2B3038</color>
+    <color name="neu_text_muted">#7A818B</color>
+    <!-- Accent: a slightly desaturated red -->
+    <color name="neu_accent">#C9504A</color>
 
     <color name="white">#FFFFFFFF</color>
 </resources>

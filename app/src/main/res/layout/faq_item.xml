@@ -1,27 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/Widget.Compass.Card"
+<!-- One tip or question: a neumorphic card; questions expand when tapped. -->
+<android.com.ericswpark.camsung.NeuSurface xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp">
+    app:neuCornerRadius="18dp"
+    app:neuShadowPadding="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="18dp">
+        android:paddingStart="18dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="16dp">
 
+        <!-- Questions get an expand/collapse chevron as end drawable (set in code). -->
         <TextView
             android:id="@+id/faq_item_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:textAppearance="@style/TextAppearance.Compass.CardTitle" />
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:textAppearance="@style/TextAppearance.Neu.ItemTitle"
+            app:drawableTint="@color/neu_off" />
 
         <TextView
             android:id="@+id/faq_item_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/TextAppearance.Compass.Body" />
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="4dp"
+            android:textAppearance="@style/TextAppearance.Neu.Body" />
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</android.com.ericswpark.camsung.NeuSurface>

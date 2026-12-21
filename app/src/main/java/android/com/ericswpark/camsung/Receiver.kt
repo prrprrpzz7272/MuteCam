@@ -36,9 +36,9 @@ class Receiver : BroadcastReceiver() {
         when (action) {
             Intent.ACTION_BOOT_COMPLETED -> {
 
-                val sharedPref = context.getSharedPreferences("android.com.ericswpark.camsung.PREFERENCES",
-                    Context.MODE_PRIVATE)
-                val startBootEnabled = (sharedPref.getInt("start_at_boot", 0) == 1)
+                // The lock follows the last mute choice (see BootMuteGuard.rememberChoice).
+                BootMuteGuard.adoptCurrentMuteState(context)
+                val startBootEnabled = BootMuteGuard.isLockEnabled(context)
                 // Always record the build fingerprint, even with the lock off.
                 val osUpdated = BootMuteGuard.consumeOsUpdated(context)
 

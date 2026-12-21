@@ -38,11 +38,7 @@
         <activity
             android:name=".faq.FAQActivity"
             android:exported="false"
-            android:label="@string/main_activity_action_faq" />
-        <activity
-            android:name=".SettingsActivity"
-            android:exported="false"
-            android:label="@string/settings_activity_title" />
+            android:label="@string/main_more_info" />
 
         <receiver
             android:name=".Receiver"

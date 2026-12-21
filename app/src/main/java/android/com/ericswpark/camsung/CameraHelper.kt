@@ -40,8 +40,9 @@ class CameraHelper {
 
         /**
          * Single entry point for every UI (app screen, Quick Settings tile, shortcuts, receiver).
-         * Writes the system value - which stays the only source of truth for the mute state -
-         * and then tells the Quick Settings tile to refresh itself.
+         * Writes the system value - which stays the only source of truth for the mute state -,
+         * remembers the choice so it is re-applied after reboots, and then tells the Quick
+         * Settings tile to refresh itself.
          */
         fun setMuted(context: Context, muted: Boolean): Boolean {
             val written = if (muted) {
@@ -49,6 +50,7 @@ class CameraHelper {
             } else {
                 setCameraUnmute(context.contentResolver)
             }
+            if (written) BootMuteGuard.rememberChoice(context, muted)
             notifyStateChanged(context)     // refresh the tile either way (shows the real value)
             return written
         }
