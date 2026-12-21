@@ -3,24 +3,48 @@ plugins {
     id 'kotlin-android'
 }
 
+// Optional release signing: put keystore.properties in the project root (see BUILD_MUTECAM.md).
+// Without it, assembleRelease produces an unsigned APK; assembleDebug always works.
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
 android {
     compileSdkVersion 36
     buildToolsVersion "35.0.0"
 
     defaultConfig {
-        applicationId "android.com.ericswpark.camsung"
+        // MuteCam: new applicationId so it installs side by side with the original camsung
+        // (the original is signed with the upstream author's key, which we do not have).
+        applicationId "kr.custom.mutecam"
         minSdkVersion 22
         // Do NOT change this from 22 - or else you can't write to secure settings
         //noinspection ExpiredTargetSdkVersion
         targetSdkVersion 22
-        versionCode 9
-        versionName "1.2.1"
+        versionCode 11
+        versionName "1.2.1-mutecam.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (keystorePropertiesFile.exists()) {
+            release {
+                storeFile rootProject.file(keystoreProperties["storeFile"])
+                storePassword keystoreProperties["storePassword"]
+                keyAlias keystoreProperties["keyAlias"]
+                keyPassword keystoreProperties["keyPassword"]
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -33,6 +57,11 @@ android {
         jvmToolchain(21)
     }
     namespace 'android.com.ericswpark.camsung'
+
+    lint {
+        // targetSdk must stay at 22 (see defaultConfig) - never fail the build over it.
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
+    }
 
     dependenciesInfo {
         // Disable including dependency metadata when building APKs

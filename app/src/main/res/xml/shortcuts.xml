@@ -5,7 +5,7 @@
         android:icon="@drawable/baseline_volume_off_24">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="android.com.ericswpark.camsung"
+            android:targetPackage="kr.custom.mutecam"
             android:targetClass="android.com.ericswpark.camsung.MainActivity"
             android:data="app://mute" />
     </shortcut>
@@ -14,7 +14,7 @@
         android:icon="@drawable/baseline_volume_up_24">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="android.com.ericswpark.camsung"
+            android:targetPackage="kr.custom.mutecam"
             android:targetClass="android.com.ericswpark.camsung.MainActivity"
             android:data="app://unmute" />
     </shortcut>

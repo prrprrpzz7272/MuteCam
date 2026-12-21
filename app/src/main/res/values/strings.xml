@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">camsung</string>
+    <string name="app_name">MuteCam</string>
 
     <string name="main_activity_mute_enabled">Camera mute enabled.</string>
     <string name="main_activity_mute_disabled">Camera mute disabled.</string>
@@ -55,4 +55,8 @@
 
     <string name="auto_launching_camera">Launching camera&#8230;</string>
     <string name="auto_launch_camera_failed_no_camera">No camera app found. Unable to auto-launch camera.</string>
+
+    <string name="tile_label">Shutter mute</string>
+    <string name="tile_subtitle_on">On</string>
+    <string name="tile_subtitle_off">Off</string>
 </resources>

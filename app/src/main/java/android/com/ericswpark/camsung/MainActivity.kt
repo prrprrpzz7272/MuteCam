@@ -45,6 +45,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         handleIntents(intent)
+
+        // "Last run" fingerprint for OS-update detection. Only fills a missing value: replacing a
+        // changed one is left to the boot receiver, so opening the app right after an update
+        // (before BOOT_COMPLETED arrives) cannot hide the update.
+        BootMuteGuard.storeFingerprintIfMissing(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // State may have been changed from the Quick Settings tile while we were in background.
+        updateToggle()
+        updateBootToggle()
     }
 
     @RequiresApi(Build.VERSION_CODES.M)
@@ -171,8 +183,12 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        CameraHelper.setCameraMute(contentResolver)
-        Toast.makeText(this, R.string.main_activity_mute_enabled, Toast.LENGTH_SHORT).show()
+        val ok = CameraHelper.setMuted(this, true)
+        Toast.makeText(
+            this,
+            if (ok) R.string.main_activity_mute_enabled else R.string.error_no_permissions,
+            Toast.LENGTH_SHORT
+        ).show()
         updateToggle()
     }
 
@@ -183,8 +199,12 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        CameraHelper.setCameraUnmute(contentResolver)
-        Toast.makeText(this, R.string.main_activity_mute_disabled, Toast.LENGTH_SHORT).show()
+        val ok = CameraHelper.setMuted(this, false)
+        Toast.makeText(
+            this,
+            if (ok) R.string.main_activity_mute_disabled else R.string.error_no_permissions,
+            Toast.LENGTH_SHORT
+        ).show()
         updateToggle()
     }
 

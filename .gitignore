@@ -92,3 +92,7 @@ app/release
 
 # Ignore Kotlin intermediaries
 .kotlin
+# MuteCam release signing secrets
+keystore.properties
+*.jks
+*.keystore

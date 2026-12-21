@@ -13,13 +13,21 @@ const val ACTION_SET_CAMERA = "android.com.ericswpark.camsung.ACTION_SET_CAMERA"
 class Receiver : BroadcastReceiver() {
 
     private fun muteCamera(context: Context) {
-        CameraHelper.setCameraMute(context.contentResolver)
-        Toast.makeText(context, R.string.main_activity_mute_enabled, Toast.LENGTH_SHORT).show()
+        val ok = CameraHelper.setMuted(context, true)
+        Toast.makeText(
+            context,
+            if (ok) R.string.main_activity_mute_enabled else R.string.error_no_permissions,
+            Toast.LENGTH_SHORT
+        ).show()
     }
 
     private fun unmuteCamera(context: Context) {
-        CameraHelper.setCameraUnmute(context.contentResolver)
-        Toast.makeText(context, R.string.main_activity_mute_disabled, Toast.LENGTH_SHORT).show()
+        val ok = CameraHelper.setMuted(context, false)
+        Toast.makeText(
+            context,
+            if (ok) R.string.main_activity_mute_disabled else R.string.error_no_permissions,
+            Toast.LENGTH_SHORT
+        ).show()
     }
 
     @RequiresApi(Build.VERSION_CODES.M)
@@ -31,10 +39,15 @@ class Receiver : BroadcastReceiver() {
                 val sharedPref = context.getSharedPreferences("android.com.ericswpark.camsung.PREFERENCES",
                     Context.MODE_PRIVATE)
                 val startBootEnabled = (sharedPref.getInt("start_at_boot", 0) == 1)
+                // Always record the build fingerprint, even with the lock off.
+                val osUpdated = BootMuteGuard.consumeOsUpdated(context)
 
                 if (startBootEnabled) {
                     if (Settings.System.canWrite(context)) {
                         muteCamera(context)
+                        // Samsung may reset the value shortly after boot (especially after an
+                        // OS update): re-check later with JobScheduler.
+                        BootMuteGuard.scheduleRechecks(context, osUpdated)
                     } else {
                         Toast.makeText(context, R.string.error_no_permissions, Toast.LENGTH_SHORT)
                             .show()

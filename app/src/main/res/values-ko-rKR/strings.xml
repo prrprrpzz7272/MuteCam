@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">캠성</string>
+    <string name="app_name">MuteCam</string>
 
     <string name="main_activity_mute_enabled">카메라 무음 활성화됨.</string>
     <string name="main_activity_mute_disabled">카메라 무음 비활성화됨.</string>
@@ -55,5 +55,7 @@
     <string name="auto_launching_camera">카메라 자동 실행 중&#8230;</string>
     <string name="auto_launch_camera_failed_no_camera">설치된 카메라 어플이 없어 자동 실행이 불가능합니다.</string>
 
-
+    <string name="tile_label">셔터음 무음</string>
+    <string name="tile_subtitle_on">켜짐</string>
+    <string name="tile_subtitle_off">꺼짐</string>
 </resources>
