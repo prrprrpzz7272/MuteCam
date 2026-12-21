@@ -14,15 +14,17 @@ import android.view.View
 import android.view.animation.DecelerateInterpolator
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.withScale
 import kotlin.math.min
 
 /**
- * The big round mute toggle on the main screen.
+ * The big round mute toggle on the main screen. The ring plays the part of the "sound-proof
+ * bubble" from the app icon.
  *
- * Off: neutral grey ring, card-coloured disc, grey camera icon.
- * On: the ring turns red (animated, 220 ms), the disc gets a faint red tint and the icon becomes
- * the red "muted camera". Touch feedback is a ripple clipped to the circle plus a slight press scale.
- * All colours come from resources, so light and dark mode follow values / values-night.
+ * Off: neutral grey ring, card-coloured disc, grey camera with sound waves.
+ * On: the ring turns to the palette accent (colorPrimary, animated 220 ms), the disc gets a faint
+ * accent tint and the camera rests on a cloud cushion. The two icons cross-fade with a slight
+ * scale. Touch feedback: a ripple clipped to the circle plus a small press scale.
  */
 class RingToggleButton @JvmOverloads constructor(
     context: Context,
@@ -36,16 +38,18 @@ class RingToggleButton @JvmOverloads constructor(
     private val cardColor = color(R.color.mc_card)
     private val ringOff = color(R.color.mc_ring_off)
     private val iconOffColor = color(R.color.mc_text_secondary)
-    private val red = color(R.color.mc_mute_red)
+    /** One UI palette colour (system accent on Android 12+, One UI blue before). */
+    private val accent = color(R.color.mc_accent)
 
     private val ringWidth = 7 * dp
+    private val iconSize = (72 * dp).toInt()
 
     /** 0 = off, 1 = on; animated between the two. */
     private var progress = 0f
     private var animator: ValueAnimator? = null
 
-    private val iconOn: Drawable = ContextCompat.getDrawable(context, R.drawable.ic_tile_camera_muted)!!.mutate()
-    private val iconOff: Drawable = ContextCompat.getDrawable(context, R.drawable.ic_tile_camera)!!.mutate()
+    private val iconOn: Drawable = ContextCompat.getDrawable(context, R.drawable.ic_mute_camera_on)!!.mutate()
+    private val iconOff: Drawable = ContextCompat.getDrawable(context, R.drawable.ic_mute_camera_off)!!.mutate()
 
     private val discPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -66,9 +70,11 @@ class RingToggleButton @JvmOverloads constructor(
     init {
         isClickable = true
         isFocusable = true
+        iconOn.setTint(accent)
+        iconOff.setTint(iconOffColor)
     }
 
-    /** Shows the state; animates the ring unless [animate] is false (first layout). */
+    /** Shows the state; animates ring, tint and icons unless [animate] is false (first layout). */
     fun setMuted(muted: Boolean, animate: Boolean) {
         val target = if (muted) 1f else 0f
         animator?.cancel()
@@ -92,28 +98,36 @@ class RingToggleButton @JvmOverloads constructor(
         radius = min(w, h) / 2f
         val r = radius.toInt()
         ripple.setBounds(cx.toInt() - r, cy.toInt() - r, cx.toInt() + r, cy.toInt() + r)
-        val icon = (radius * 0.62f).toInt()
-        val l = cx.toInt() - icon / 2
-        val t = cy.toInt() - icon / 2
-        iconOn.setBounds(l, t, l + icon, t + icon)
-        iconOff.setBounds(l, t, l + icon, t + icon)
+        val l = cx.toInt() - iconSize / 2
+        val t = cy.toInt() - iconSize / 2
+        iconOn.setBounds(l, t, l + iconSize, t + iconSize)
+        iconOff.setBounds(l, t, l + iconSize, t + iconSize)
     }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val p = progress
+        val r = radius - ringWidth / 2f
 
-        // Disc: card colour with a faint red tint when on (8 %).
-        discPaint.color = ColorUtils.blendARGB(cardColor, red, 0.08f * p)
-        canvas.drawCircle(cx, cy, radius - ringWidth / 2f, discPaint)
+        // Disc: card colour with a faint accent tint when on (10 %).
+        discPaint.color = ColorUtils.blendARGB(cardColor, accent, 0.10f * p)
+        canvas.drawCircle(cx, cy, r, discPaint)
 
-        // Ring, inside the bounds so the stroke is never clipped.
-        ringPaint.color = ColorUtils.blendARGB(ringOff, red, p)
-        canvas.drawCircle(cx, cy, radius - ringWidth / 2f, ringPaint)
+        // Ring: neutral grey to the palette accent.
+        ringPaint.color = ColorUtils.blendARGB(ringOff, accent, p)
+        canvas.drawCircle(cx, cy, r, ringPaint)
 
-        val icon = if (p >= 0.5f) iconOn else iconOff
-        icon.setTint(ColorUtils.blendARGB(iconOffColor, red, p))
-        icon.draw(canvas)
+        // Icons cross-fade; the incoming one grows from 90 % to 100 %.
+        if (p < 1f) {
+            iconOff.alpha = ((1f - p) * 255).toInt()
+            val s = 1f - 0.1f * p
+            canvas.withScale(s, s, cx, cy) { iconOff.draw(this) }
+        }
+        if (p > 0f) {
+            iconOn.alpha = (p * 255).toInt()
+            val s = 0.9f + 0.1f * p
+            canvas.withScale(s, s, cx, cy) { iconOn.draw(this) }
+        }
 
         ripple.draw(canvas)
     }

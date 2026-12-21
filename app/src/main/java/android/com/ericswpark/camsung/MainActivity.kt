@@ -95,11 +95,18 @@ class MainActivity : AppCompatActivity() {
             isAppearanceLightNavigationBars = !night
         }
         val root = findViewById<View>(R.id.main_root)
+        val header = findViewById<View>(R.id.main_header)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
             v.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = bars.bottom)
+            // Expanded One UI header: the title centre lands at about 16 % of the screen height
+            // (never smaller than the 124dp minimum, never more than 200dp).
+            val density = resources.displayMetrics.density
+            val screen = resources.displayMetrics.heightPixels
+            val wanted = (screen * 0.16f - bars.top) * 2f
+            header.minimumHeight = wanted.coerceIn(124 * density, 200 * density).toInt()
             insets
         }
     }
@@ -147,7 +154,7 @@ class MainActivity : AppCompatActivity() {
         )
         status.setText(if (muted) R.string.main_status_on else R.string.main_status_off)
         status.setTextColor(
-            ContextCompat.getColor(this, if (muted) R.color.mc_mute_red else R.color.mc_text_secondary)
+            ContextCompat.getColor(this, if (muted) R.color.mc_accent else R.color.mc_text_secondary)
         )
         shown = true
 

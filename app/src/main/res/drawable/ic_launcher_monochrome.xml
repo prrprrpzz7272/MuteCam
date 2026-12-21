@@ -1,34 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MuteCam themed-icon layer (single colour). -->
+<!-- Themed (monochrome) launcher icon: the mute-ON glyph, 48 units centred in the 108dp canvas. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:translateY="-2.5">
-        <path
-            android:pathData="M37,38h6l3,-5h16l3,5h6a9,9 0 0 1 9,9v24a9,9 0 0 1 -9,9h-34a9,9 0 0 1 -9,-9v-24a9,9 0 0 1 9,-9zM38,58a16,16 0 1 0 32,0a16,16 0 1 0 -32,0z"
-            android:fillColor="#FFFFFFFF"
-            android:fillType="evenOdd" />
-        <path
-            android:pathData="M48.16,55.44H51.68L57.84,50.6V66L51.68,61.16H48.16Z"
-            android:fillColor="#FFFFFFFF"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="2.2"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round" />
-        <path
-            android:pathData="M40.8,58a13.2,13.2 0 1 0 26.4,0a13.2,13.2 0 1 0 -26.4,0z"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="3"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round" />
-        <path
-            android:pathData="M43.62,49.84L64.38,66.16"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="3"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round" />
+    <group android:translateX="30" android:translateY="30">
+        <path android:pathData="M8,33V15.5A5.5,5.5 0,0 1 13.5,10H34.5A5.5,5.5 0,0 1 40,15.5V33" android:strokeColor="#FF000000" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M24,14A5.5,5.5 0,1 1 24,25A5.5,5.5 0,1 1 24,14Z" android:strokeColor="#FF000000" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M14,13.6A1.7,1.7 0,1 1 14,17A1.7,1.7 0,1 1 14,13.6Z" android:fillColor="#FF000000" />
+        <path android:pathData="M13.5,43H34.5A5,5 0,1 0 29.97,35.89A6,6 0,0 0 18.03,35.89A5,5 0,1 0 13.5,43Z" android:strokeColor="#FF000000" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M5.13,15.99A20.5,20.5 0 0,1 12.54,7" android:strokeColor="#FF000000" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeAlpha="0.55" />
     </group>
 </vector>

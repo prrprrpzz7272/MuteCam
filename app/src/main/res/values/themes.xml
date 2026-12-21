@@ -6,7 +6,7 @@
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/mc_accent</item>
         <item name="colorAccent">@color/mc_accent</item>
-        <item name="colorError">@color/mc_mute_red</item>
+        <item name="colorError">@color/mc_error</item>
 
         <item name="android:colorBackground">@color/mc_background</item>
         <item name="colorOnBackground">@color/mc_text_primary</item>
@@ -44,7 +44,8 @@
     </style>
 
     <style name="TextAppearance.MuteCam.AppTitle" parent="TextAppearance.Material3.HeadlineLarge">
-        <item name="android:textColor">@color/mc_text_primary</item>
+        <!-- Like the Settings app title: centred, in the palette colour. -->
+        <item name="android:textColor">@color/mc_accent</item>
         <item name="android:textSize">32sp</item>
     </style>
 

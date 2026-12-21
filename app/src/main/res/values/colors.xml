@@ -8,8 +8,8 @@
     <color name="mc_text_secondary">#666666</color>
     <color name="mc_divider">#E6E6EA</color>
     <color name="mc_accent">#0381FE</color>
-    <!-- Mute active red and the neutral ring -->
-    <color name="mc_mute_red">#E53935</color>
+    <!-- Error (permission badge) and the neutral ring of the mute button -->
+    <color name="mc_error">#E53935</color>
     <color name="mc_ring_off">#D5D7DC</color>
     <color name="mc_error_container">#FDECEC</color>
 
