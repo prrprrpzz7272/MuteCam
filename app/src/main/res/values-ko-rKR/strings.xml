@@ -2,43 +2,26 @@
 <resources>
     <string name="app_name">MuteCam</string>
 
-    <string name="main_activity_mute_enabled">카메라 무음 활성화됨.</string>
-    <string name="main_activity_mute_disabled">카메라 무음 비활성화됨.</string>
-    <string name="main_activity_boot_enabled">재부팅 시, 카메라 무음이 지속됩니다.</string>
-    <string name="main_activity_boot_disabled">재부팅 시, 카메라 무음이 지속되지 않습니다.</string>
+    <string name="main_activity_mute_enabled">셔터음을 껐어요.</string>
+    <string name="main_activity_mute_disabled">셔터음을 다시 켰어요.</string>
+    <string name="main_activity_boot_enabled">이제 재부팅해도 무음이 유지돼요.</string>
+    <string name="main_activity_boot_disabled">재부팅 후 무음 유지를 껐어요.</string>
 
-    <string name="error_no_permissions">권한 오류 - 카메라 무음 설정 변경에 실패했습니다.</string>
+    <string name="error_no_permissions">설정을 바꾸지 못했어요. \'시스템 설정 변경\' 권한이 켜져 있는지 확인해 주세요.</string>
 
-    <string name="main_activity_write_settings_permission_title">권한 없음</string>
-    <string name="main_activity_write_settings_permission_message">
-        이 어플이 정상적으로 작동하기 위해선 시스템 설정 변경 권한이 부여되어야 합니다. 설정으로
-        이동하시겠습니까?
-    </string>
+    <string name="main_activity_write_settings_permission_title">권한이 필요해요</string>
+    <string name="main_activity_write_settings_permission_message">셔터음 설정을 바꾸려면 \'시스템 설정 변경\' 권한이 필요해요.\n\n다음 화면에서 MuteCam의 스위치를 켠 뒤, 뒤로 가기를 눌러 돌아오세요.</string>
 
-    <string name="main_activity_action_faq">FAQ</string>
+    <string name="main_activity_action_faq">자주 묻는 질문</string>
 
-    <string name="faq_activity_phone_mute_title">
-        Q: 스위치가 켜져 있는데 왜 아직도 카메라 셔터음이 발생하나요?
-    </string>
-    <string name="faq_activity_phone_mute_description">
-        휴대폰의 밸소리 볼륨이 켜져 있어서 그렇습니다. 진동이나 무음으로 변경하세요.
-    </string>
+    <string name="faq_activity_phone_mute_title">스위치를 켰는데도 셔터음이 나요.</string>
+    <string name="faq_activity_phone_mute_description">폰이 소리 모드라서 그래요. 진동이나 무음 모드로 바꾸면 촬영할 때 소리가 나지 않아요.</string>
 
-    <string name="faq_activity_samsung_update_title">
-        Q: 휴대폰을 업데이트했는데 캠성이 작동하질 않습니다.
-    </string>
-    <string name="faq_activity_samsung_update_description">
-        삼성이 아마도 캠성이 사용하는 방법을 패치한 것 같습니다.
-    </string>
+    <string name="faq_activity_samsung_update_title">휴대폰을 업데이트한 뒤로 무음이 안 돼요.</string>
+    <string name="faq_activity_samsung_update_description">먼저 MuteCam을 열어 스위치를 한 번 껐다가 다시 켜 보세요. \'재부팅해도 유지\'를 켜 두면 업데이트 뒤에도 자동으로 다시 적용해요. 그래도 소리가 난다면 삼성이 업데이트에서 이 방식을 막았을 수 있어요.</string>
 
-    <string name="faq_activity_android_warning_title">
-        Q: 안드로이드 시스템에서 어플이 정상적으로 동작하지 않을 수 있다고 경고합니다. 왜죠?
-    </string>
-    <string name="faq_activity_android_warning_description">
-        안드로이드는 보호된 시스템 설정의 변경을 SDK 22 이하를 타겟하는 어플에게만 허용합니다. 하지만, SDK
-        버전을 22로 설정하게 된다면 안드로이드는 사용자에게 어플에 호환성 문제가 있을 수 있음을 경고합니다.
-        이것은 원래 정상적인 작동으로, 경고를 무시하셔도 됩니다.
-    </string>
+    <string name="faq_activity_android_warning_title">\'오래된 앱\'이라는 경고가 떠요.</string>
+    <string name="faq_activity_android_warning_description">셔터음 설정을 바꾸려면 앱이 일부러 옛 안드로이드 버전(SDK 22)을 대상으로 만들어져야 해요. 그래서 경고가 뜨지만 정상이니 걱정하지 않으셔도 돼요.</string>
 
     <string name="shortcut_camera_mute_short">카메라 무음</string>
     <string name="shortcut_camera_mute_long">카메라 무음을 활성화합니다</string>
@@ -58,4 +41,24 @@
     <string name="tile_label">셔터음 무음</string>
     <string name="tile_subtitle_on">켜짐</string>
     <string name="tile_subtitle_off">꺼짐</string>
+
+    <!-- Main screen (COMPASS redesign) -->
+    <string name="main_header_title">카메라 셔터음</string>
+    <string name="main_header_subtitle">삼성 카메라로 사진을 찍을 때 나는 \'찰칵\' 소리를 끌 수 있어요.</string>
+    <string name="main_mute_title">셔터음 무음</string>
+    <string name="main_mute_status_on">켜짐 · 지금은 셔터음이 나지 않아요</string>
+    <string name="main_mute_status_off">꺼짐 · 지금은 셔터음이 나요</string>
+    <string name="main_mute_hint">폰을 진동이나 무음 모드로 두었을 때 소리가 나지 않아요. 소리 모드에서는 셔터음이 날 수 있어요.</string>
+    <string name="main_boot_title">재부팅해도 유지</string>
+    <string name="main_boot_status_on">켜짐 · 폰을 다시 켜거나 업데이트해도 무음을 자동으로 다시 적용해요</string>
+    <string name="main_boot_status_off">꺼짐 · 재부팅하면 셔터음이 다시 날 수 있어요. 눌러서 켜 주세요</string>
+    <string name="main_permission_title">권한을 한 번만 허용해 주세요</string>
+    <string name="main_permission_body">셔터음 설정을 바꾸려면 \'시스템 설정 변경\' 권한이 필요해요. 아래 버튼을 누른 뒤 MuteCam의 스위치를 켜고 돌아오세요.</string>
+    <string name="main_permission_button">권한 허용하러 가기</string>
+    <string name="main_permission_later">나중에</string>
+    <string name="main_tips_title">이렇게 쓰면 편해요</string>
+    <string name="main_tip_tile">빠른 설정 패널에 \'셔터음 무음\' 버튼을 추가하면 앱을 열지 않고 바로 켜고 끌 수 있어요. 상단바를 두 번 내린 뒤 연필 모양 편집 버튼을 눌러 추가하세요.</string>
+    <string name="main_tip_shortcut">홈 화면에서 MuteCam 아이콘을 길게 누르면 \'카메라 무음\' 바로가기가 나와요.</string>
+    <string name="main_tip_sound">무음을 켰는데도 소리가 난다면 폰이 소리 모드인지 먼저 확인해 보세요.</string>
+    <string name="main_faq_button">자주 묻는 질문 보기</string>
 </resources>

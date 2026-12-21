@@ -1,28 +1,266 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Main screen, COMPASS style: a short intro, then one card per control, then tips. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="8dp"
-    android:orientation="vertical"
-    android:gravity="center"
+    android:fillViewport="true"
     tools:context=".MainActivity">
 
-
-    <com.google.android.material.switchmaterial.SwitchMaterial
-        android:id="@+id/main_activity_switch"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:scaleX="2"
-        android:scaleY="2" />
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="28dp">
 
-    <ImageView
-        android:id="@+id/main_activity_boot_lock"
-        android:layout_marginTop="50dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/ic_baseline_lock_open_24"
-        android:scaleX="1.5"
-        android:scaleY="1.5" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/main_header_title"
+            android:textAppearance="@style/TextAppearance.Compass.Title" />
 
-</LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="20dp"
+            android:text="@string/main_header_subtitle"
+            android:textAppearance="@style/TextAppearance.Compass.Body" />
+
+        <!-- Permission needed (shown only while WRITE_SETTINGS is not granted) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/main_activity_permission_card"
+            style="@style/Widget.Compass.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/compass_destructive_soft"
+            app:strokeWidth="0dp"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/main_permission_title"
+                    android:textAppearance="@style/TextAppearance.Compass.CardTitle"
+                    android:textColor="@color/compass_destructive" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/main_permission_body"
+                    android:textAppearance="@style/TextAppearance.Compass.BodyStrong" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/main_activity_permission_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/main_permission_button" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Shutter mute -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/main_activity_mute_card"
+            style="@style/Widget.Compass.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/main_activity_mute_icon"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/compass_icon_bubble"
+                        android:contentDescription="@null"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_tile_camera_muted" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/main_mute_title"
+                            android:textAppearance="@style/TextAppearance.Compass.CardTitle" />
+
+                        <TextView
+                            android:id="@+id/main_activity_mute_status"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="@style/TextAppearance.Compass.Body"
+                            tools:text="@string/main_mute_status_on" />
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/main_activity_switch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/main_mute_title"
+                        app:thumbTint="@color/compass_switch_thumb"
+                        app:trackDecorationTint="@android:color/transparent"
+                        app:trackTint="@color/compass_switch_track" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="@color/compass_border" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/main_mute_hint"
+                    android:textAppearance="@style/TextAppearance.Compass.Body" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Keep after restart -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/main_activity_boot_card"
+            style="@style/Widget.Compass.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="18dp">
+
+                <ImageView
+                    android:id="@+id/main_activity_boot_lock"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/compass_icon_bubble"
+                    android:contentDescription="@string/main_boot_title"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_baseline_lock_open_24" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/main_boot_title"
+                        android:textAppearance="@style/TextAppearance.Compass.CardTitle" />
+
+                    <TextView
+                        android:id="@+id/main_activity_boot_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textAppearance="@style/TextAppearance.Compass.Body"
+                        tools:text="@string/main_boot_status_off" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Tips -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/main_tips_title"
+            android:textAppearance="@style/TextAppearance.Compass.CardTitle" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Compass.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/main_tip_tile"
+                    android:textAppearance="@style/TextAppearance.Compass.BodyStrong" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="@color/compass_border" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/main_tip_shortcut"
+                    android:textAppearance="@style/TextAppearance.Compass.BodyStrong" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="@color/compass_border" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/main_tip_sound"
+                    android:textAppearance="@style/TextAppearance.Compass.BodyStrong" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- COMPASS "secondary" button: tinted background, accent text -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/main_activity_faq_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/main_faq_button"
+            android:textColor="@color/compass_primary"
+            app:backgroundTint="@color/compass_primary_soft" />
+    </LinearLayout>
+</ScrollView>

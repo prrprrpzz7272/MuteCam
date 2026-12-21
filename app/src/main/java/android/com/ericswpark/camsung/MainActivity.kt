@@ -9,22 +9,31 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.view.Menu
 import android.view.MenuItem
+import android.content.res.ColorStateList
+import android.view.View
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.preference.PreferenceManager
-import com.google.android.material.switchmaterial.SwitchMaterial
+import com.google.android.material.materialswitch.MaterialSwitch
 
 
 class MainActivity : AppCompatActivity() {
     private val sharedPrefKey = "android.com.ericswpark.camsung.PREFERENCES"
 
-    private lateinit var switchBtn: SwitchMaterial
+    private lateinit var switchBtn: MaterialSwitch
     private lateinit var lockBtn: ImageView
+    private lateinit var muteIcon: ImageView
+    private lateinit var muteStatus: TextView
+    private lateinit var bootStatus: TextView
+    private lateinit var bootCard: View
+    private lateinit var permissionCard: View
 
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,12 +42,18 @@ class MainActivity : AppCompatActivity() {
 
         switchBtn = findViewById(R.id.main_activity_switch)
         lockBtn = findViewById(R.id.main_activity_boot_lock)
+        muteIcon = findViewById(R.id.main_activity_mute_icon)
+        muteStatus = findViewById(R.id.main_activity_mute_status)
+        bootStatus = findViewById(R.id.main_activity_boot_status)
+        bootCard = findViewById(R.id.main_activity_boot_card)
+        permissionCard = findViewById(R.id.main_activity_permission_card)
 
         setOnClickListeners()
 
         // Initial update views
         updateToggle()
         updateBootToggle()
+        updatePermissionCard()
 
         if (!isPermissionGranted()) {
             showPermissionDialog()
@@ -57,6 +72,7 @@ class MainActivity : AppCompatActivity() {
         // State may have been changed from the Quick Settings tile while we were in background.
         updateToggle()
         updateBootToggle()
+        updatePermissionCard()
     }
 
     @RequiresApi(Build.VERSION_CODES.M)
@@ -64,8 +80,15 @@ class MainActivity : AppCompatActivity() {
         switchBtn.setOnClickListener {
             toggleMuteClicked()
         }
-        lockBtn.setOnClickListener {
+        // The whole "keep after restart" card acts as the lock button.
+        bootCard.setOnClickListener {
             bootLockClicked()
+        }
+        findViewById<View>(R.id.main_activity_permission_button).setOnClickListener {
+            openWriteSettings()
+        }
+        findViewById<View>(R.id.main_activity_faq_button).setOnClickListener {
+            launchFAQ()
         }
     }
 
@@ -163,17 +186,34 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateToggle() {
-        val switch = findViewById<SwitchMaterial>(R.id.main_activity_switch)
-        switch.isChecked = CameraHelper.isCameraMuted(contentResolver)
+        val muted = CameraHelper.isCameraMuted(contentResolver)
+        switchBtn.isChecked = muted
+        muteStatus.setText(if (muted) R.string.main_mute_status_on else R.string.main_mute_status_off)
+        muteIcon.setImageResource(if (muted) R.drawable.ic_tile_camera_muted else R.drawable.ic_tile_camera)
+        styleIconBubble(muteIcon, muted)
     }
 
     private fun updateBootToggle() {
-        val bootLockButton = findViewById<ImageView>(R.id.main_activity_boot_lock)
-        if (isBootEnabled()) {
-            bootLockButton.setImageResource(R.drawable.ic_baseline_lock_24)
-        } else {
-            bootLockButton.setImageResource(R.drawable.ic_baseline_lock_open_24)
-        }
+        val enabled = isBootEnabled()
+        lockBtn.setImageResource(
+            if (enabled) R.drawable.ic_baseline_lock_24 else R.drawable.ic_baseline_lock_open_24
+        )
+        bootStatus.setText(if (enabled) R.string.main_boot_status_on else R.string.main_boot_status_off)
+        styleIconBubble(lockBtn, enabled)
+    }
+
+    /** Accent bubble when the feature is on, neutral grey when it is off. */
+    private fun styleIconBubble(view: ImageView, active: Boolean) {
+        val bubble = if (active) R.color.compass_primary_soft else R.color.compass_track_off
+        val tint = if (active) R.color.compass_primary else R.color.compass_muted_foreground
+        view.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, bubble))
+        view.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this, tint))
+    }
+
+    private fun updatePermissionCard() {
+        val granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+            Settings.System.canWrite(applicationContext)
+        permissionCard.visibility = if (granted) View.GONE else View.VISIBLE
     }
 
     @RequiresApi(Build.VERSION_CODES.M)
@@ -248,15 +288,17 @@ class MainActivity : AppCompatActivity() {
         dialogBuilder
             .setTitle(R.string.main_activity_write_settings_permission_title)
             .setMessage(R.string.main_activity_write_settings_permission_message)
-            .setPositiveButton(android.R.string.ok) { _, _ ->
-                val intent = Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,
-                    "package:$packageName".toUri())
-                startActivity(intent)
-            }
-            .setNegativeButton(android.R.string.cancel) { dialog, _ -> dialog.cancel() }
+            .setPositiveButton(R.string.main_permission_button) { _, _ -> openWriteSettings() }
+            .setNegativeButton(R.string.main_permission_later) { dialog, _ -> dialog.cancel() }
 
         val dialog = dialogBuilder.create()
         dialog.show()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.M)
+    private fun openWriteSettings() {
+        val intent = Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, "package:$packageName".toUri())
+        startActivity(intent)
     }
 
 }

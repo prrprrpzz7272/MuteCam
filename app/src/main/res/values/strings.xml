@@ -1,45 +1,27 @@
 <resources>
     <string name="app_name">MuteCam</string>
 
-    <string name="main_activity_mute_enabled">Camera mute enabled.</string>
-    <string name="main_activity_mute_disabled">Camera mute disabled.</string>
-    <string name="main_activity_boot_enabled">Camera will be muted across reboots.</string>
-    <string name="main_activity_boot_disabled">Camera will not be muted across reboots.</string>
+    <string name="main_activity_mute_enabled">Shutter sound muted.</string>
+    <string name="main_activity_mute_disabled">Shutter sound is back on.</string>
+    <string name="main_activity_boot_enabled">Mute will now stay on after restarts.</string>
+    <string name="main_activity_boot_disabled">Mute will no longer be re-applied after restarts.</string>
 
-    <string name="error_no_permissions">Permissions error - unable to change camera mute settings.</string>
+    <string name="error_no_permissions">Couldn\'t change the setting. Please check that "Modify system settings" is allowed for MuteCam.</string>
 
-    <string name="main_activity_write_settings_permission_title">Permission not granted</string>
-    <string name="main_activity_write_settings_permission_message">
-        In order for this app to work you must grant the write settings permission. Do you want to
-        go to the settings page now?
-    </string>
+    <string name="main_activity_write_settings_permission_title">Permission needed</string>
+    <string name="main_activity_write_settings_permission_message">MuteCam needs the "Modify system settings" permission to change the shutter setting.\n\nOn the next screen, turn on the switch for MuteCam, then press Back to return.</string>
 
 
     <string name="main_activity_action_faq">FAQ</string>
 
-    <string name="faq_activity_phone_mute_title">
-        Q: Why does my camera still make the shutter sound even when the switch is on?
-    </string>
-    <string name="faq_activity_phone_mute_description">
-        Your phone\'s ringer is probably still on. Switch it to vibrate or mute.
-    </string>
+    <string name="faq_activity_phone_mute_title">The switch is on, but I still hear the shutter.</string>
+    <string name="faq_activity_phone_mute_description">Your phone is in sound mode. Switch to vibrate or silent and photos will be taken quietly.</string>
 
-    <string name="faq_activity_samsung_update_title">
-        Q: I updated my phone and camsung stopped working.
-    </string>
-    <string name="faq_activity_samsung_update_description">
-        Samsung probably patched out the mechanism that camsung uses to mute the camera.
-    </string>
+    <string name="faq_activity_samsung_update_title">Mute stopped working after a phone update.</string>
+    <string name="faq_activity_samsung_update_description">Open MuteCam and turn the switch off and on again. With "Keep after restart" on, mute is re-applied automatically after updates. If you still hear the shutter, Samsung may have blocked this method in the update.</string>
 
-    <string name="faq_activity_android_warning_title">
-        Q: Android warns me that this is an outdated app. What gives?
-    </string>
-    <string name="faq_activity_android_warning_description">
-        Android only allows you to write to the system settings table if your app targets SDK 22 or
-        below. Unfortunately, a side effect of setting the app\'s SDK to 22 is that Android will
-        warn the user that the app may be incompatible. This is by design, and you can ignore the
-        warning.
-    </string>
+    <string name="faq_activity_android_warning_title">Android warns that this app is outdated.</string>
+    <string name="faq_activity_android_warning_description">To change the shutter setting, the app has to target an old Android version (SDK 22) on purpose. That triggers the warning, but it\'s expected and safe to ignore.</string>
 
     <string name="shortcut_camera_mute_short">Mute camera</string>
     <string name="shortcut_camera_mute_long">Enables camera mute</string>
@@ -59,4 +41,24 @@
     <string name="tile_label">Shutter mute</string>
     <string name="tile_subtitle_on">On</string>
     <string name="tile_subtitle_off">Off</string>
+
+    <!-- Main screen (COMPASS redesign) -->
+    <string name="main_header_title">Camera shutter sound</string>
+    <string name="main_header_subtitle">Turn off the click your Samsung camera makes when you take a photo.</string>
+    <string name="main_mute_title">Mute shutter sound</string>
+    <string name="main_mute_status_on">On · Your camera won\'t make a shutter sound</string>
+    <string name="main_mute_status_off">Off · Your camera will make a shutter sound</string>
+    <string name="main_mute_hint">Works while your phone is on vibrate or silent. In sound mode the shutter may still click.</string>
+    <string name="main_boot_title">Keep after restart</string>
+    <string name="main_boot_status_on">On · Mute is re-applied automatically after a restart or update</string>
+    <string name="main_boot_status_off">Off · The shutter sound may come back after a restart. Tap to turn on</string>
+    <string name="main_permission_title">One permission needed</string>
+    <string name="main_permission_body">MuteCam needs the "Modify system settings" permission to change the shutter setting. Tap the button, turn on the switch for MuteCam, then come back.</string>
+    <string name="main_permission_button">Allow permission</string>
+    <string name="main_permission_later">Later</string>
+    <string name="main_tips_title">Handy tips</string>
+    <string name="main_tip_tile">Add the "Shutter mute" button to Quick Settings to toggle it without opening the app. Swipe down twice, tap the pencil (edit) button and drag it in.</string>
+    <string name="main_tip_shortcut">Long-press the MuteCam icon on your home screen for quick mute shortcuts.</string>
+    <string name="main_tip_sound">Still hearing the shutter with mute on? Check that your phone isn\'t in sound mode.</string>
+    <string name="main_faq_button">Read the FAQ</string>
 </resources>
