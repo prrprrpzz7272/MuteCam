@@ -60,7 +60,7 @@ class MuteTileService : TileService() {
         tile.label = getString(R.string.tile_label)
         tile.icon = Icon.createWithResource(
             this,
-            if (muted) R.drawable.baseline_volume_off_24 else R.drawable.baseline_volume_up_24
+            if (muted) R.drawable.ic_tile_camera_muted else R.drawable.ic_tile_camera
         )
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             tile.subtitle = getString(
