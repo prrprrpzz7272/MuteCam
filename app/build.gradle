@@ -23,8 +23,8 @@ android {
         // Do NOT change this from 22 - or else you can't write to secure settings
         //noinspection ExpiredTargetSdkVersion
         targetSdkVersion 22
-        versionCode 14
-        versionName "1.2.1-mutecam.5"
+        versionCode 22
+        versionName "1.2.1-mutecam.13"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
