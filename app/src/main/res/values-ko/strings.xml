@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MuteCam</string>
+
+    <string name="main_activity_mute_enabled">셔터음을 껐어요.</string>
+    <string name="main_activity_mute_disabled">셔터음을 다시 켰어요.</string>
+
+    <string name="error_no_permissions">설정을 바꾸지 못했어요. MuteCam의 \'시스템 설정 변경\' 권한을 허용해 주세요.</string>
+
+    <string name="main_activity_write_settings_permission_title">권한이 필요해요</string>
+    <string name="main_activity_write_settings_permission_message">셔터음 설정을 바꾸려면 \'시스템 설정 변경\' 권한이 필요해요.\n\n다음 화면에서 MuteCam의 스위치를 켠 뒤 돌아오세요.</string>
+    <string name="main_permission_button">허용하기</string>
+    <string name="main_permission_later">나중에</string>
+
+    <!-- 메인 화면 -->
+    <string name="main_status_on">카메라 무음 켜짐</string>
+    <string name="main_status_off">기본 셔터음 사용 중</string>
+    <string name="main_summary">진동·무음 모드에서 셔터음 차단\n재부팅·업데이트 시 자동 유지</string>
+    <string name="main_permission_badge">권한 확인 필요</string>
+    <string name="main_button_description_on">카메라 무음이 켜져 있어요. 두 번 탭하면 꺼져요.</string>
+    <string name="main_button_description_off">카메라 무음이 꺼져 있어요. 두 번 탭하면 켜져요.</string>
+    <string name="main_row_tile">제어센터 타일 추가</string>
+    <string name="main_row_battery">배터리 설정</string>
+    <string name="main_row_battery_hint">제한 없음 권장</string>
+    <string name="main_footer">v%1$s · 정숙 환경 촬영용 · </string>
+    <string name="main_footer_about">정보</string>
+
+    <string name="tile_added">제어센터에 추가했어요.</string>
+    <string name="tile_already_added">이미 제어센터에 있어요.</string>
+    <string name="tile_add_manual">상단바를 두 번 내린 뒤 연필(편집) 버튼을 눌러 \'셔터음 무음\'을 추가하세요.</string>
+
+    <string name="about_title">MuteCam 정보</string>
+    <string name="about_message">버전 %1$s\n\n원작: 캠성(camsung) by ericswpark, GPL-3.0 라이선스. 소스: github.com/ericswpark/camsung\n\n공연장·회의 등 정숙이 필요한 곳에서의 촬영을 위한 앱입니다. 상대의 동의 없는 촬영(불법촬영)은 성폭력처벌법에 따라 처벌받으며, 사용에 따른 책임은 사용자에게 있습니다.\n\n셔터음은 진동·무음 모드에서만 꺼집니다. 삼성 업데이트로 이 방식이 막힐 수 있습니다.</string>
+    <string name="about_close">닫기</string>
+
+    <string name="shortcut_camera_mute_short">카메라 무음</string>
+    <string name="shortcut_camera_mute_long">카메라 무음을 켭니다</string>
+    <string name="shortcut_camera_unmute_short">카메라 무음 해제</string>
+    <string name="shortcut_camera_unmute_long">카메라 무음을 끕니다</string>
+
+    <string name="tile_label">셔터음 무음</string>
+    <string name="tile_subtitle_on">켜짐</string>
+    <string name="tile_subtitle_off">꺼짐</string>
+</resources>

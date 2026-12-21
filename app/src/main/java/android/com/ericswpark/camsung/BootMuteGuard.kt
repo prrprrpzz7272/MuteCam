@@ -35,9 +35,25 @@ object BootMuteGuard {
     fun isLockEnabled(context: Context): Boolean =
         prefs(context).getInt(KEY_START_AT_BOOT, 0) == 1
 
-    /** Remembers the user's last choice; called by [CameraHelper.setMuted] after a successful write. */
+    /**
+     * Remembers the user's last choice; called by [CameraHelper.setMuted] after a successful write.
+     * Mute on: keep it after restarts and make sure a build fingerprint is stored.
+     * Mute off: stop keeping it and cancel pending re-checks, so a delayed job cannot turn the
+     * mute the user just switched off back on.
+     */
     fun rememberChoice(context: Context, muted: Boolean) {
         prefs(context).edit { putInt(KEY_START_AT_BOOT, if (muted) 1 else 0) }
+        if (muted) {
+            storeFingerprintIfMissing(context)
+        } else {
+            cancelRechecks(context)
+        }
+    }
+
+    /** Cancels all re-check jobs (7301..7303). */
+    fun cancelRechecks(context: Context) {
+        val scheduler = context.getSystemService(Context.JOB_SCHEDULER_SERVICE) as? JobScheduler ?: return
+        for (i in DELAYS_AFTER_OS_UPDATE_MS.indices) scheduler.cancel(JOB_ID_BASE + i)
     }
 
     /**

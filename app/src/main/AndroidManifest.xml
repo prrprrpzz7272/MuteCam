@@ -35,10 +35,6 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".faq.FAQActivity"
-            android:exported="false"
-            android:label="@string/main_more_info" />
 
         <receiver
             android:name=".Receiver"

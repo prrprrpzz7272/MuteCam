@@ -27,6 +27,8 @@ class MuteTileService : TileService() {
 
     override fun onStartListening() {
         super.onStartListening()
+        // Upgrades from older versions: an existing mute is kept after restarts from now on.
+        BootMuteGuard.adoptCurrentMuteState(applicationContext)
         updateTile()
     }
 

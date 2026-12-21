@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One UI style palette (dark, true black for AMOLED). -->
+<resources>
+    <color name="mc_background">#000000</color>
+    <color name="mc_card">#1C1C1E</color>
+    <color name="mc_text_primary">#FAFAFA</color>
+    <color name="mc_text_secondary">#999999</color>
+    <color name="mc_divider">#2C2C2E</color>
+    <color name="mc_accent">#3E91FF</color>
+    <color name="mc_mute_red">#FF5252</color>
+    <color name="mc_ring_off">#3A3A3E</color>
+    <color name="mc_error_container">#3A1C1D</color>
+</resources>

@@ -1,45 +1,61 @@
 package android.com.ericswpark.camsung
 
-import android.com.ericswpark.camsung.faq.FAQActivity
+import android.annotation.SuppressLint
+import android.app.StatusBarManager
+import android.content.ComponentName
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.HapticFeedbackConstants
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var muteButton: NeuMuteButton
-    private lateinit var caption: TextView
-    private lateinit var permissionCard: View
+    private lateinit var muteButton: RingToggleButton
+    private lateinit var status: TextView
+    private lateinit var permissionBadge: View
 
-    /** False until the first state is shown, so the glow doesn't animate on launch. */
+    /** False until the first state is shown, so the ring doesn't animate on launch. */
     private var shown = false
 
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Shortcuts ("app://mute" / "app://unmute") act and close without showing the screen.
+        if (handleShortcut(intent)) return
+
         setContentView(R.layout.activity_main)
+        setUpEdgeToEdge()
 
-        muteButton = findViewById(R.id.main_activity_mute_button)
-        caption = findViewById(R.id.main_activity_caption)
-        permissionCard = findViewById(R.id.main_activity_permission_card)
+        muteButton = findViewById(R.id.main_mute_button)
+        status = findViewById(R.id.main_status)
+        permissionBadge = findViewById(R.id.main_permission_badge)
 
-        muteButton.setOnClickListener { toggleMuteClicked() }
-        findViewById<View>(R.id.main_activity_permission_button).setOnClickListener { openWriteSettings() }
-        findViewById<View>(R.id.main_activity_more_button).setOnClickListener {
-            startActivity(Intent(this, FAQActivity::class.java))
-        }
+        muteButton.setOnClickListener { toggleMuteClicked(it) }
+        permissionBadge.setOnClickListener { openWriteSettings() }
+        findViewById<View>(R.id.main_row_tile).setOnClickListener { requestAddTile() }
+        findViewById<View>(R.id.main_row_battery).setOnClickListener { openAppDetails() }
+        findViewById<TextView>(R.id.main_footer).text = getString(R.string.main_footer, versionName())
+        findViewById<View>(R.id.main_footer_about).setOnClickListener { showAbout() }
 
-        // Keeping the mute after a restart is no longer a separate switch: it follows the
-        // last choice. Users of older versions who muted without the lock keep their mute.
+        // Keeping the mute after a restart follows the mute state itself. Users of older versions
+        // who were already muted keep it from now on.
         BootMuteGuard.adoptCurrentMuteState(this)
 
         updateViews()
@@ -47,8 +63,6 @@ class MainActivity : AppCompatActivity() {
         if (!isPermissionGranted()) {
             showPermissionDialog()
         }
-
-        handleIntents(intent)
 
         // "Last run" fingerprint for OS-update detection. Only fills a missing value: replacing a
         // changed one is left to the boot receiver, so opening the app right after an update
@@ -59,65 +73,137 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         // State may have been changed from the Quick Settings tile while we were in background.
-        updateViews()
+        if (shown) updateViews()
     }
 
-    @RequiresApi(Build.VERSION_CODES.M)
-    private fun handleIntents(intent: Intent) {
-        when (intent.data?.toString()) {
-            "app://mute" -> muteCamera()
-            "app://unmute" -> unmuteCamera()
-            else -> return
+    /** Edge-to-edge: draw behind the bars, pad the content by the system bar insets. */
+    private fun setUpEdgeToEdge() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.TRANSPARENT
+        val night = resources.getBoolean(R.bool.mc_light_system_bars).not()
+        // Before Android 8.1 the navigation bar icons are always light: keep a dark bar there.
+        window.navigationBarColor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1 || night) {
+            Color.TRANSPARENT
+        } else {
+            Color.BLACK
         }
-        // Exit activity if app shortcut was used
-        finish()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !night
+            isAppearanceLightNavigationBars = !night
+        }
+        val root = findViewById<View>(R.id.main_root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = bars.bottom)
+            insets
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.M)
-    private fun toggleMuteClicked() {
+    private fun handleShortcut(intent: Intent): Boolean {
+        val muted = when (intent.data?.toString()) {
+            "app://mute" -> true
+            "app://unmute" -> false
+            else -> return false
+        }
+        val message = when {
+            !isPermissionGranted() -> R.string.error_no_permissions
+            !CameraHelper.setMuted(this, muted) -> R.string.error_no_permissions
+            muted -> R.string.main_activity_mute_enabled
+            else -> R.string.main_activity_mute_disabled
+        }
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+        finish()
+        return true
+    }
+
+    @RequiresApi(Build.VERSION_CODES.M)
+    private fun toggleMuteClicked(view: View) {
+        view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
         if (!isPermissionGranted()) {
             showPermissionDialog()
             return
         }
-        if (CameraHelper.isCameraMuted(contentResolver)) unmuteCamera() else muteCamera()
+        val muted = CameraHelper.isCameraMuted(contentResolver)
+        // Also stores (or clears) the keep-after-restart flag and cancels pending re-checks
+        // when turning the mute off. See BootMuteGuard.rememberChoice.
+        if (!CameraHelper.setMuted(this, !muted)) {
+            Toast.makeText(this, R.string.error_no_permissions, Toast.LENGTH_SHORT).show()
+        }
+        // Always show the real system value: a failed write leaves the ring as it was.
+        updateViews()
     }
 
     private fun updateViews() {
         val muted = CameraHelper.isCameraMuted(contentResolver)
-        muteButton.setState(
-            muted,
-            getString(if (muted) R.string.main_state_on else R.string.main_state_off),
-            animate = shown,
-        )
+        muteButton.setMuted(muted, animate = shown)
         muteButton.contentDescription = getString(
             if (muted) R.string.main_button_description_on else R.string.main_button_description_off
         )
-        caption.setText(if (muted) R.string.main_caption_on else R.string.main_caption_off)
+        status.setText(if (muted) R.string.main_status_on else R.string.main_status_off)
+        status.setTextColor(
+            ContextCompat.getColor(this, if (muted) R.color.mc_mute_red else R.color.mc_text_secondary)
+        )
         shown = true
 
         val granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
             Settings.System.canWrite(applicationContext)
-        permissionCard.visibility = if (granted) View.GONE else View.VISIBLE
+        permissionBadge.visibility = if (granted) View.GONE else View.VISIBLE
     }
 
-    @RequiresApi(Build.VERSION_CODES.M)
-    private fun muteCamera() = setMuted(true)
-
-    @RequiresApi(Build.VERSION_CODES.M)
-    private fun unmuteCamera() = setMuted(false)
-
-    @RequiresApi(Build.VERSION_CODES.M)
-    private fun setMuted(muted: Boolean) {
-        if (!isPermissionGranted()) {
-            Toast.makeText(this, R.string.error_no_permissions, Toast.LENGTH_SHORT).show()
+    /** Android 13+: the system "add tile" prompt. Older versions: a short how-to toast. */
+    @SuppressLint("WrongConstant")
+    private fun requestAddTile() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            Toast.makeText(this, R.string.tile_add_manual, Toast.LENGTH_LONG).show()
             return
         }
-        // Also remembers the choice, so it is re-applied after a restart or OS update.
-        if (!CameraHelper.setMuted(this, muted)) {
-            Toast.makeText(this, R.string.error_no_permissions, Toast.LENGTH_SHORT).show()
+        val manager = getSystemService(StatusBarManager::class.java)
+        if (manager == null) {
+            Toast.makeText(this, R.string.tile_add_manual, Toast.LENGTH_LONG).show()
+            return
         }
-        updateViews()
+        try {
+            manager.requestAddTileService(
+                ComponentName(this, MuteTileService::class.java),
+                getString(R.string.tile_label),
+                Icon.createWithResource(this, R.drawable.ic_tile_camera_muted),
+                ContextCompat.getMainExecutor(this),
+            ) { result ->
+                val message = when (result) {
+                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> R.string.tile_added
+                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> R.string.tile_already_added
+                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED -> null
+                    else -> R.string.tile_add_manual
+                }
+                message?.let { Toast.makeText(this, it, Toast.LENGTH_LONG).show() }
+            }
+        } catch (_: RuntimeException) {
+            Toast.makeText(this, R.string.tile_add_manual, Toast.LENGTH_LONG).show()
+        }
     }
+
+    private fun openAppDetails() {
+        startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri())
+        )
+    }
+
+    private fun showAbout() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.about_title)
+            .setMessage(getString(R.string.about_message, versionName()))
+            .setPositiveButton(R.string.about_close, null)
+            .show()
+    }
+
+    private fun versionName(): String =
+        packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
 
     @RequiresApi(Build.VERSION_CODES.M)
     private fun isPermissionGranted(): Boolean {
@@ -126,7 +212,7 @@ class MainActivity : AppCompatActivity() {
 
     @RequiresApi(Build.VERSION_CODES.M)
     private fun showPermissionDialog() {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.main_activity_write_settings_permission_title)
             .setMessage(R.string.main_activity_write_settings_permission_message)
             .setPositiveButton(R.string.main_permission_button) { _, _ -> openWriteSettings() }

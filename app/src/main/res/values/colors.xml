@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Neumorphic palette. The app is always light: soft shadows only read on a light grey surface. -->
+<!-- One UI style palette (light). Dark values live in values-night; on Android 12+ the accent
+     follows the system colour palette (values-v31 / values-night-v31). -->
 <resources>
-    <!-- Surface and its two soft shadows -->
-    <color name="neu_bg">#F0F2F5</color>
-    <color name="neu_shadow_dark">#C5CBD4</color>
-    <color name="neu_shadow_light">#FFFFFF</color>
-    <!-- Ring groove, inactive content, text -->
-    <color name="neu_track">#E2E6EB</color>
-    <color name="neu_off">#8C939D</color>
-    <color name="neu_text">#2B3038</color>
-    <color name="neu_text_muted">#7A818B</color>
-    <!-- Accent: a slightly desaturated red -->
-    <color name="neu_accent">#C9504A</color>
+    <color name="mc_background">#F6F6F8</color>
+    <color name="mc_card">#FFFFFF</color>
+    <color name="mc_text_primary">#111111</color>
+    <color name="mc_text_secondary">#666666</color>
+    <color name="mc_divider">#E6E6EA</color>
+    <color name="mc_accent">#0381FE</color>
+    <!-- Mute active red and the neutral ring -->
+    <color name="mc_mute_red">#E53935</color>
+    <color name="mc_ring_off">#D5D7DC</color>
+    <color name="mc_error_container">#FDECEC</color>
 
     <color name="white">#FFFFFFFF</color>
 </resources>
