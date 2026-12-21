@@ -4,7 +4,9 @@
      hero group (round mute toggle, status, two-line description, permission badge on error)
      placed a little above the middle of the free space, one utility card (tile, battery),
      and a one-line footer. The spacers flex with the screen height; on short screens the
-     whole column scrolls. Insets and the header height are applied in MainActivity. -->
+     whole column scrolls. Insets and the header height are applied in MainActivity.
+     The title and the status texts are nudged down with translationY only, so moving them
+     never shifts the button, card or footer. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -38,7 +40,8 @@
                 android:paddingStart="24dp"
                 android:paddingEnd="24dp"
                 android:text="@string/app_name"
-                android:textAppearance="@style/TextAppearance.MuteCam.AppTitle" />
+                android:textAppearance="@style/TextAppearance.MuteCam.AppTitle"
+                android:translationY="10dp" />
         </FrameLayout>
 
         <Space
@@ -60,6 +63,7 @@
             android:layout_marginTop="24dp"
             android:gravity="center"
             android:textAppearance="@style/TextAppearance.MuteCam.Status"
+            android:translationY="4dp"
             tools:text="@string/main_status_on"
             tools:textColor="@color/mc_accent" />
 
@@ -71,7 +75,8 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:text="@string/main_summary"
-            android:textAppearance="@style/TextAppearance.MuteCam.Secondary" />
+            android:textAppearance="@style/TextAppearance.MuteCam.Secondary"
+            android:translationY="4dp" />
 
         <LinearLayout
             android:id="@+id/main_permission_badge"
@@ -87,6 +92,7 @@
             android:paddingTop="6dp"
             android:paddingEnd="14dp"
             android:paddingBottom="6dp"
+            android:translationY="4dp"
             android:visibility="gone"
             tools:visibility="visible">
 
@@ -186,7 +192,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.MuteCam.Footer"
-                tools:text="v1.2.1-mutecam.18 · 정숙 환경 촬영용 · " />
+                tools:text="v1.2.1-mutecam.19 · 정숙 환경 촬영용 · " />
 
             <TextView
                 android:id="@+id/main_footer_about"
